@@ -1,6 +1,7 @@
 import java.util.Stack;
 class Solution {
     public boolean isValid(String s) {
+        
         Stack<Character> st = new Stack<>();
 
         // har character par loop
@@ -8,9 +9,13 @@ class Solution {
 
             // 1️⃣ opening bracket → push
             
-            if(ch == '(' || ch == '{' || ch =='['){
-              st.push(ch);
+            
+            if(ch == '(' || ch == '{' || ch == '['){
+                st.push(ch);
             }
+            //if(ch == '()' || ch == '{')
+
+            
             // 2️⃣ closing bracket
             else {
 
