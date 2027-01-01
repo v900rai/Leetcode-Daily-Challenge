@@ -11,6 +11,7 @@ class MinStack {
     
     Stack<Integer> stack;
     Stack<Integer> minStack;
+    
     public MinStack() {
 
         //stack = new Stack<>();
@@ -30,6 +31,7 @@ class MinStack {
        
         if(minStack.isEmpty() || val <= minStack.peek()){
             minStack.push(val);
+           // minStack.push(val);
         }
     }
 
