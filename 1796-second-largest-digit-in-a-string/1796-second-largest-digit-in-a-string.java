@@ -1,28 +1,36 @@
+
 class Solution {
+
     public int secondHighest(String s) {
-        int maxElement = -1;
-        int secondMaxElement = -1;
-        
-        for(int i =0; i < s.length(); i++){
-            char c = s.charAt(i);
-    
-            if(c >= '0' && c <= '9'){
-               int digit = c - '0';
 
-               if(maxElement < 0){
-                maxElement = digit;
-               }
+        int largest = -1;
+        int secondLargest = -1;
 
-               if(maxElement < digit) {
-                secondMaxElement = maxElement;
-                maxElement = digit;
-               }else if (maxElement > digit && secondMaxElement < digit) {
-                secondMaxElement = digit;
-               }
+        // Traverse every character in the string
+        for (char ch : s.toCharArray()) {
 
+            // Check whether character is a digit
+            if (Character.isDigit(ch)) {
+
+                // Convert character into integer
+                int digit = ch - '0';
+
+                // Check largest digit
+                if (digit > largest) {
+
+                    secondLargest = largest;
+                    largest = digit;
+
+                }
+                // Check second largest distinct digit
+                else if (digit < largest &&
+                         digit > secondLargest) {
+
+                    secondLargest = digit;
+                }
             }
         }
-        return secondMaxElement;
 
+        return secondLargest;
     }
 }
